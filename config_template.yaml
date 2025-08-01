@@ -1,0 +1,6 @@
+# Example configuration structure
+CONFLUENCE_DATA_DIR: "/path/to/data"
+DOMAIN_NAME: "my_watershed"
+EXPERIMENT_ID: "test_run"
+HYDROLOGICAL_MODEL: "SUMMA"
+ROUTING_MODEL: "mizuRoute"

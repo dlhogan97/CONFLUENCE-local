@@ -6,7 +6,7 @@ import netCDF4 as nc4
 import os
 import cdo
 import pandas as pd
-from   easymore import Easymore
+from   easymore import easymore
 import numpy       as      np
 import geopandas   as      gpd
 import sys
@@ -184,7 +184,7 @@ def write_hype_forcing(easymore_output, timeshift, forcing_units, geofabric_mapp
         if not output_file_name_txt is None:
             df.to_csv(output_file_name_txt,\
                       sep='\t', na_rep='', index_label='time', float_format='%.3f')
-        esmr = Easymore()
+        esmr = easymore()
         ds_daily = esmr.dataframe_to_netcdf_xr(df,
                                          data_frame_DateTime_column = var_time,
                                          variable_name = variable_out,

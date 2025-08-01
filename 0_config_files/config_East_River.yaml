@@ -16,22 +16,22 @@
 
 ## ================================================= 0. Global Paths: =====================================================================
 
-CONFLUENCE_DATA_DIR: "/Users/darrieythorsson/compHydro/data/CONFLUENCE_data"
-CONFLUENCE_CODE_DIR: "/Users/darrieythorsson/compHydro/code/CONFLUENCE"
+CONFLUENCE_DATA_DIR: "/home/dlhogan/data/CONFLUENCE_data"
+CONFLUENCE_CODE_DIR: "/home/dlhogan/CONFLUENCE"
 
 ### ============================================= 1. Experiment settings: =====================================================================
 
 # Experiment settings
 DOMAIN_NAME: "East_River"                                    # Name of experimental domain
-EXPERIMENT_ID: run_1                                           # Name of experiment
-EXPERIMENT_TIME_START: 1980-01-02 01:00                        # Start time of experiment e.g. '2010-01-01 00:00'
-EXPERIMENT_TIME_END: 2023-12-30 23:00                          # End time of experiment e.g. '2010-12-31 23:00'
-CALIBRATION_PERIOD: 1982-01-01, 1990-12-30                     # start_date, end_date in format YYYY-MM-DD
-EVALUATION_PERIOD:  2012-01-01, 2023-12-30                     # start_date, end_date in format YYYY-MM-DD
-SPINUP_PERIOD: 1980-01-02, 1981-12-31                          # start_date, end_date in format YYYY-MM-DD
+EXPERIMENT_ID: run_2                                           # Name of experiment
+EXPERIMENT_TIME_START: 2010-01-02 01:00                        # Start time of experiment e.g. '2010-01-01 00:00'
+EXPERIMENT_TIME_END: 2024-12-30 23:00                          # End time of experiment e.g. '2010-12-31 23:00'
+CALIBRATION_PERIOD: 2012-01-01, 2020-12-30                     # start_date, end_date in format YYYY-MM-DD
+EVALUATION_PERIOD:  2021-01-01, 2024-12-30                     # start_date, end_date in format YYYY-MM-DD
+SPINUP_PERIOD: 2010-01-02, 2012-12-31                          # start_date, end_date in format YYYY-MM-DD
 
 # Computatational settings
-MPI_PROCESSES: 1                                               # Number of parallel processes allowed, based on your system's capabilities
+MPI_PROCESSES: 2                                               # Number of parallel processes allowed, based on your system's capabilities
 FORCE_RUN_ALL_STEPS: False                                     # Run all steps in the workflow and overwrite existing files
 
 ### ============================================= 2. Geospatial settings: =================================================================
@@ -72,7 +72,7 @@ ROUTING_MODEL: mizuRoute                                       # Routing model, 
 
 ### 4.1 Model Specific settings: SUMMA 
 
-SUMMA_EXE: summa_sundials.exe                                  # Name of SUMMA executable
+SUMMA_EXE: summa.exe                                  # Name of SUMMA executable
 SETTINGS_SUMMA_USE_PARALLEL_SUMMA: false                       # Run SUMMA in parallel
 SETTINGS_SUMMA_PARALLEL_EXE: summa_actors.exe                  # Name of parallel SUMMA binary
 SETTINGS_SUMMA_CONNECT_HRUS: yes                               # Attribute setting: "no" or "yes". If no; all HRUs modeled as independent columns 
@@ -230,17 +230,17 @@ STATION_ID: 09112500                                            # Station ID fro
 
 # SNOTEL data settings
 DOWNLOAD_SNOTEL: 'false'                                       # Download SNOTEL data, options: 'true' or 'false'
-SNOTEL_STATION: '602'                                          # SNOTEL station ID (numeric)
-SNOTEL_PATH: '/work/comphyd_lab/data/geospatial-data/SNOTEL'   # Path to directory containing SNOTEL data files
+SNOTEL_STATION: '380'                                          # SNOTEL station ID (numeric)
+SNOTEL_PATH: '/home/dlhogan/data/geospatial-data/SNOTEL'   # Path to directory containing SNOTEL data files
 
 # FLUXNET data settings
 DOWNLOAD_FLUXNET: 'false'                                      # Download FLUXNET data, options: 'true' or 'false'
 FLUXNET_STATION: 'CA-NS7'                                      # FLUXNET station ID (numeric)
-FLUXNET_PATH: '/work/comphyd_lab/data/geospatial-data/fluxnet' # Path to directory containing FLUXNET data files
+FLUXNET_PATH: '/home/dlhogan/data/geospatial-data/fluxnet' # Path to directory containing FLUXNET data files
 
 # USGS GW data settings
 DOWNLOAD_USGS_GW: 'false'                                      # Download USGS groundwater data, options: 'true' or 'false'
-USGS_STATION: '06306300'                                       # USGS   station ID (numeric)
+USGS_STATION: '09112500'                                       # USGS   station ID (numeric)
 
 ### ============================================= 6. Optimisation settings: ===============================================================
 
@@ -341,7 +341,7 @@ HYDAT_PATH: default                                            # Path to HYDAT d
 SIMULATIONS_PATH: default                                      # Path to streamflow simulation results, if default, uses self.data_dir / simulations / config['EXPERIMENT_ID'] / mizuRoute / 
 
 # Attribute Processing data path settings
-ATTRIBUTES_DATA_DIR: "/work/comphyd_lab/data/_to-be-moved/NorthAmerica_geospatial/"  # Base directory for attribute data, if default uses data_dir/geospatial-data
+ATTRIBUTES_DATA_DIR: "/home/dlhogan/data/_to-be-moved/NorthAmerica_geospatial/"  # Base directory for attribute data, if default uses data_dir/geospatial-data
 ATTRIBUTES_SOILGRIDS_PATH: default                             # Will use {data_dir}/geospatial-data/soilgrids
 ATTRIBUTES_PELLETIER_PATH: default                             # Will use {data_dir}/geospatial-data/pelletier
 ATTRIBUTES_MERIT_PATH: default                                 # Will use {data_dir}/geospatial-data/merit
@@ -378,7 +378,7 @@ SETTINGS_SUMMA_PATH: default                                   # Path to SUMMA r
 EXPERIMENT_OUTPUT_SUMMA: default                               # Path to SUMMA output. If 'default', uses 'root_path/domain_[name]/simulations/[experiment_id]/SUMMA'.
 EXPERIMENT_LOG_SUMMA: default                                  # Path to SUMMA experiment log file. If 'default', uses 'root_path/domain_[name]/simulations/[experiment_id]/mizuRoute/mizuRoute_logs'
 SETTINGS_SUMMA_PARALLEL_PATH: default                          # Path to parallel SUMMA binary, if default self.data_dir / installs / summa / bin
-SUMMA_INSTALL_PATH: default                                    # SUMMA installation path, if default, self.code_dir / installs / summa / bin
+SUMMA_INSTALL_PATH: /home/dlhogan/MTNHYDROSUMMA/installs/summa/bin/                                    # SUMMA installation path, if default, self.code_dir / installs / summa / bin
 SETTINGS_SUMMA_FILEMANAGER: fileManager.txt                    # Name of SUMMA file manager
 SETTINGS_SUMMA_FORCING_LIST: forcingFileList.txt               # Name of SUMMA forcing file list
 SETTINGS_SUMMA_COLDSTATE: coldState.nc                         # Name of SUMMA initial conditions file
@@ -428,14 +428,14 @@ RADIATION_PATH: default                                        # Path to radiati
 DATATOOL_PATH: default                                         # Path to datatool executable 
 GISTOOL_PATH: default                                          # Path to gistool executable
 EASYMORE_CLIENT: easymore cli                                  # Name of easymore client
-DATATOOL_DATASET_ROOT: /work/comphyd_lab/data/meteorological-data/    # Path to datatool datasets root directory
-DATATOOL_CACHE: /home/darri.eythorsson                         # Cache directory used in datatool
-GISTOOL_DATASET_ROOT: /work/comphyd_lab/data/geospatial-data/  # Path to gistool datasets root directory
-GISTOOL_LIB_PATH: /work/comphyd_lab/envs/r-env/                # Path to gistool libraries
-TOOL_CACHE: /home/darri.eythorsson/cache                       # Path to gistool cache directory
-EASYMORE_CACHE: /home/darri.eythorsson/easymore/               # Path to easymore cache directory
+DATATOOL_DATASET_ROOT: /home/dlhogan/data/meteorological-data/    # Path to datatool datasets root directory
+DATATOOL_CACHE: /home/dlhogan/                         # Cache directory used in datatool
+GISTOOL_DATASET_ROOT: /home/dlhogan/data/geospatial-data/  # Path to gistool datasets root directory
+GISTOOL_LIB_PATH: /home/dlhogan/envs/r-env/                # Path to gistool libraries
+TOOL_CACHE: /home/dlhogan/cache                       # Path to gistool cache directory
+EASYMORE_CACHE: /home/dlhogan/easymore/               # Path to easymore cache directory
 EASYMORE_JOB_CONF: "installs/MAF/02_model_agnostic_component/easymore-job.slurm" # Path to easymore job config
-CLUSTER_JSON: /work/comphyd_lab/users/darri/data/CONFLUENCE_data/installs/datatool/etc/clusters/ucalgary-arc.json # Path to cluster json config
+# CLUSTER_JSON: /home/dlhogan/data/CONFLUENCE_data/installs/datatool/etc/clusters/ucalgary-arc.json # Path to cluster json config
 
 
 
